@@ -270,7 +270,7 @@
         <div class="product-details">
             <div class="wishlist-icon" id="wishlistBtn" onclick="toggleWishlistPage(2)"><i class="fa-regular fa-heart"></i></div>
             <h1>SALT LAMPS</h1>
-            <div class="price">$89.60</div>
+            <div class="price">$15.00</div>
             <div class="tax-note">Tax included. Shipping calculated at checkout.</div>
             <div class="quantity-label">Quantity</div>
             <div class="action-row">
@@ -412,7 +412,7 @@
         // ----- REST OF THE LOGIC -----
         function addToCart(redirectToCheckout = false) { 
             const qty = parseInt(document.getElementById('mainQty').value); 
-            const product = { name: "Salt Lamps", price: 89.60, image: "lamps.jpg" }; 
+            const product = { name: "Salt Lamps", price: 15.00, image: "lamps.jpg" }; 
             let cart = JSON.parse(localStorage.getItem('himalora_cart')) || []; 
             const existingItem = cart.find(item => item.name === product.name); 
             if (existingItem) { existingItem.qty += qty; } else { cart.push({ ...product, qty: qty }); } 
@@ -429,7 +429,7 @@
         function buyNow() {
             const qty = parseInt(document.getElementById('mainQty').value);
             const productName = "Salt Lamps"; 
-            const productPrice = 89.60; 
+            const productPrice = 15.00; 
             const productImage = "lamps.jpg"; 
             window.location.href = `checkout.html?buynow=true&name=${encodeURIComponent(productName)}&price=${productPrice}&image=${encodeURIComponent(productImage)}&qty=${qty}`;
         }
