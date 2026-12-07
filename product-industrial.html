@@ -270,7 +270,7 @@
         <div class="product-details">
             <div class="wishlist-icon" id="wishlistBtn" onclick="toggleWishlistPage(8)"><i class="fa-regular fa-heart"></i></div>
             <h1>PINK SALT TEA LIGHT HOLDER</h1>
-            <div class="price">$17.23 <span style="font-size: 1.1rem; color: var(--text-muted); font-weight: 400;">/ per piece</span></div>
+            <div class="price">$8.00 <span style="font-size: 1.1rem; color: var(--text-muted); font-weight: 400;">/ per piece</span></div>
             <div class="tax-note">Tax included. Shipping calculated at checkout.</div>
             <div class="quantity-label">Quantity</div>
             <div class="action-row">
@@ -412,7 +412,7 @@
         // ----- REST OF THE LOGIC -----
         function addToCart(redirectToCheckout = false) { 
             const qty = parseInt(document.getElementById('mainQty').value); 
-            const product = { name: "Pink Salt Tea Light Holder", price: 17.23, image: "tea-light-1.jpg" }; 
+            const product = { name: "Pink Salt Tea Light Holder", price: 8.00, image: "tea-light-1.jpg" }; 
             let cart = JSON.parse(localStorage.getItem('himalora_cart')) || []; 
             const existingItem = cart.find(item => item.name === product.name); 
             if (existingItem) { existingItem.qty += qty; } else { cart.push({ ...product, qty: qty }); } 
@@ -429,7 +429,7 @@
         function buyNow() {
             const qty = parseInt(document.getElementById('mainQty').value);
             const productName = "Pink Salt Tea Light Holder"; 
-            const productPrice = 17.23; 
+            const productPrice = 8.00; 
             const productImage = "tea-light-1.jpg"; 
             window.location.href = `checkout.html?buynow=true&name=${encodeURIComponent(productName)}&price=${productPrice}&image=${encodeURIComponent(productImage)}&qty=${qty}`;
         }
