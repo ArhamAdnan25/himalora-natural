@@ -212,29 +212,154 @@
             .zoom-arrow.next { right: 10px; }
         }
     </style>
+<style>
+
+/* HIMALORA NATURAL — shared responsive navigation */
+header.himalora-site-header {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 94px !important;
+    padding: 14px clamp(14px, 3vw, 48px) !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    gap: 18px !important;
+    position: relative !important;
+    z-index: 1000 !important;
+    background: var(--ivory, #F8F6F0) !important;
+}
+header.himalora-site-header .hn-icons {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+}
+header.himalora-site-header .hn-icons a {
+    width: 30px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--charcoal, #302D27);
+    text-decoration: none;
+    position: relative;
+}
+header.himalora-site-header .hn-icons svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+header.himalora-site-header .hn-logo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    text-align: center;
+    color: var(--charcoal, #302D27);
+    text-decoration: none;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(19px, 2vw, 27px);
+    line-height: 1;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+header.himalora-site-header .hn-logo span {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+header.himalora-site-header .hn-nav {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: clamp(10px, 1.7vw, 25px);
+}
+header.himalora-site-header .hn-nav a {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: var(--charcoal, #302D27) !important;
+    text-decoration: none !important;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+header.himalora-site-header .hn-nav a:hover { opacity: .65 !important; }
+@media (max-width: 900px) {
+    header.himalora-site-header {
+        grid-template-columns: 1fr auto !important;
+        grid-template-rows: auto auto !important;
+        gap: 13px 10px !important;
+        min-height: 0 !important;
+        padding: 14px 16px !important;
+    }
+    header.himalora-site-header .hn-icons {
+        grid-column: 1;
+        grid-row: 1;
+        gap: 15px;
+    }
+    header.himalora-site-header .hn-logo {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+    header.himalora-site-header .hn-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        gap: 12px 22px;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid rgba(48,45,39,.15);
+    }
+    header.himalora-site-header .hn-nav a {
+        font-size: 10px;
+        letter-spacing: .8px;
+    }
+}
+@media (max-width: 380px) {
+    header.himalora-site-header .hn-nav { gap: 10px 14px; }
+    header.himalora-site-header .hn-nav a { font-size: 9px; }
+    header.himalora-site-header .hn-icons { gap: 11px; }
+}
+
+</style>
 </head>
 <body>
-   <header>
-    <div class="nav-left">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="Shop.html" class="nav-link">Category</a>
-        <a href="contact.html" class="nav-link">Contact Us</a>
-        <a href="enquiry.html" class="nav-link">Enquiry</a>
-    </div>
-    <div class="logo">HIMALORA<span>NATURAL</span></div>
-    <div class="nav-right">
-        <div class="icon-wrapper" onclick="openSearch()" title="Search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-        </div>
-        <div class="icon-wrapper" onclick="openWishlist()" title="Wishlist">
-            <i class="fa-regular fa-heart"></i>
-        </div>
-        <a href="cart-spa.html" class="icon-wrapper">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span class="cart-badge" id="cartCount">0</span>
-        </a>
-    </div>
+   
+<header class="himalora-site-header">
+  <div class="hn-icons" aria-label="Quick links">
+    <a href="Shop.html" aria-label="Search products" title="Search products">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><path d="m16.5 16.5 5 5"></path></svg>
+    </a>
+    <a href="Shop.html" aria-label="Wishlist" title="Wishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
+    </a>
+    <a href="cart-home.html" aria-label="Shopping cart" title="Shopping cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+    </a>
+  </div>
+  <a class="hn-logo" href="index.html">HIMALORA<span>NATURAL</span></a>
+  <nav class="hn-nav" aria-label="Main navigation">
+    <a href="index.html">HOME</a>
+    <a href="Shop.html">CATEGORY</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="enquiry.html">ENQUIRY</a>
+  </nav>
 </header>
+
     <div class="wishlist-overlay" id="wishlistOverlay">
         <div class="close-wishlist" onclick="closeWishlist()">&times;</div>
         <div class="wishlist-container">
