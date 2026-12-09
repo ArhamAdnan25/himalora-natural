@@ -275,6 +275,268 @@
     font-size: 2rem;
   }
 }
+
+
+        /* ================= MOBILE & TABLET RESPONSIVE LAYOUT ================= */
+        .mobile-menu-btn {
+            display: none;
+            border: 0;
+            background: transparent;
+            padding: 8px;
+            cursor: pointer;
+            width: 42px;
+            min-width: 42px;
+        }
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            margin: 5px 0;
+            background: var(--white);
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        @media (max-width: 768px) {
+            html { scroll-padding-top: 90px; }
+            .top-bar {
+                padding: 9px 12px;
+                font-size: 9px;
+                line-height: 1.5;
+                letter-spacing: 1px;
+            }
+
+            header,
+            header.scrolled {
+                top: 34px;
+                min-height: 72px;
+                padding: 10px 4%;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                background: rgba(48, 45, 39, 0.88);
+                backdrop-filter: blur(8px);
+            }
+            header.scrolled { top: 0; }
+
+            .mobile-menu-btn {
+                display: block;
+                order: 0;
+                flex: 0 0 42px;
+            }
+            header.menu-open .mobile-menu-btn span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            header.menu-open .mobile-menu-btn span:nth-child(2) { opacity: 0; }
+            header.menu-open .mobile-menu-btn span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            .logo-container {
+                order: 1;
+                width: auto;
+                flex: 1;
+                min-width: 0;
+            }
+            .logo {
+                font-size: clamp(1.45rem, 7vw, 2rem);
+                letter-spacing: 3px;
+                margin-bottom: 3px;
+                color: var(--white);
+                text-shadow: none;
+            }
+            .logo-natural { gap: 7px; }
+            .logo-natural span {
+                font-size: 0.55rem;
+                letter-spacing: 4px;
+                color: var(--white);
+                text-shadow: none;
+            }
+            .logo-natural .line { width: 15px; }
+
+            .nav-icons {
+                order: 2;
+                width: auto;
+                flex: 0 0 auto;
+                justify-content: flex-end;
+                gap: 12px;
+            }
+            .nav-icons svg { width: 18px; height: 18px; }
+            .icon-wrapper .tooltip { display: none; }
+
+            .nav-links {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 0 6%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: var(--charcoal);
+                box-shadow: 0 10px 18px rgba(0,0,0,0.2);
+                text-shadow: none;
+                overflow: hidden;
+                max-height: 0;
+                opacity: 0;
+                visibility: hidden;
+                transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+            }
+            header.menu-open .nav-links {
+                max-height: 280px;
+                padding-top: 8px;
+                padding-bottom: 8px;
+                opacity: 1;
+                visibility: visible;
+            }
+            .nav-links a {
+                display: block;
+                width: 100%;
+                padding: 15px 4px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                font-size: 11px;
+                letter-spacing: 1.5px;
+            }
+            .nav-links a:last-child { border-bottom: 0; }
+
+            .hero {
+                min-height: 82svh;
+                height: auto;
+                padding: 125px 5% 55px;
+                background-position: center;
+            }
+            .hero-content { padding: 20px 8px; }
+            .hero-content h1 {
+                font-size: clamp(1.8rem, 8vw, 2.5rem);
+                line-height: 1.2;
+                margin-bottom: 16px;
+            }
+            .hero-content p {
+                font-size: 12px;
+                line-height: 1.7;
+                margin-bottom: 22px;
+            }
+            .hero-button {
+                padding: 14px 18px;
+                font-size: 10px;
+                letter-spacing: 1.3px;
+            }
+
+            .collections-section { padding: 65px 5% 55px; }
+            .collections-title { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+            .collections-subtitle {
+                font-size: 12px;
+                line-height: 1.7;
+                margin-bottom: 32px;
+            }
+            .grid-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .product-card { padding: 12px 10px; }
+            .img-wrapper {
+                height: clamp(125px, 38vw, 190px);
+                margin-bottom: 14px;
+            }
+            .product-name { font-size: 1.15rem; }
+            .product-desc {
+                font-size: 10px;
+                line-height: 1.55;
+                min-height: 0;
+                margin-bottom: 16px;
+            }
+            .divider { margin-bottom: 14px; }
+            .discover-btn {
+                padding: 12px 5px;
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            .gap-intro-section { padding: 65px 6% 55px; }
+            .gap-subtitle-container { gap: 10px; }
+            .gap-subtitle { font-size: 10px; letter-spacing: 2px; }
+            .gap-subtitle-line { width: 25px; }
+            .gap-title { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+            .gap-desc { font-size: 12px; line-height: 1.7; }
+
+            .lifestyle-section {
+                flex-direction: column;
+                gap: 14px;
+                padding: 0 4% 35px;
+            }
+            .lifestyle-box { min-height: 420px; padding: 42px 7% 0; }
+            .lifestyle-box h3 { font-size: 2.25rem; }
+            .lifestyle-box p { font-size: 12px; margin-bottom: 28px; }
+            .arch-img { width: min(240px, 75vw); height: min(240px, 75vw); }
+
+            .philosophy-section { padding: 55px 5% 30px; }
+            .philosophy-section .natural-text {
+                font-size: clamp(1.25rem, 6vw, 2rem);
+                letter-spacing: 4px;
+            }
+            .philosophy-dark-block { padding: 30px 6% 65px; }
+            .philosophy-dark-block .natural-text {
+                font-size: 16px;
+                letter-spacing: 4px;
+            }
+            .philosophy-dark-block h2 {
+                font-size: clamp(1.8rem, 8vw, 2.5rem);
+                line-height: 1.25;
+            }
+            .philosophy-dark-block p {
+                font-size: 9px;
+                letter-spacing: 2px;
+                line-height: 1.6;
+            }
+
+            footer { padding: 55px 7% 25px; }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px 18px;
+                margin-bottom: 35px;
+                text-align: left;
+            }
+            .footer-col:first-child,
+            .footer-col:last-child { grid-column: 1 / -1; }
+            .footer-logo { font-size: 25px; }
+            .footer-col h4 { font-size: 10px; margin-bottom: 16px; }
+            .footer-col ul li { font-size: 12px; margin-bottom: 12px; overflow-wrap: anywhere; }
+            .footer-tagline { font-size: 12px; }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                font-size: 10px;
+            }
+
+            .wishlist-overlay,
+            .search-overlay { padding: 100px 5% 25px; }
+            .wishlist-header { font-size: 2rem; }
+            .close-wishlist,
+            .close-search { top: 25px; right: 7%; }
+            .popular-searches { flex-wrap: wrap; font-size: 10px; }
+            #searchInput { font-size: 1.1rem; }
+        }
+
+        @media (max-width: 380px) {
+            .nav-icons { gap: 8px; }
+            .nav-icons svg { width: 16px; height: 16px; }
+            .mobile-menu-btn { width: 36px; min-width: 36px; }
+            .grid-container { gap: 9px; }
+            .product-card { padding: 10px 8px; }
+            .product-name { font-size: 1.05rem; }
+            .discover-btn { font-size: 7px; letter-spacing: 0.7px; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .nav-links { gap: 16px; font-size: 10px; }
+            .logo { font-size: 2.4rem; letter-spacing: 4px; }
+            .nav-icons { gap: 14px; }
+            .img-wrapper { height: 210px; }
+        }
+        /* ================= END RESPONSIVE LAYOUT ================= */
+
     </style>
 </head>
 <body>
@@ -282,7 +544,12 @@
     <div class="top-bar">✦ GLOBAL SHIPPING AVAILABLE — PREMIUM QUALITY HIMALAYAN SALT ✦</div>
 
     <header id="main-header">
-        <nav class="nav-links">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mainNav" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="mainNav">
             <a href="index.html">HOME</a>
             <a href="Shop.html">CATEGORY</a>
             <!-- Changed to CONTACT US -->
@@ -480,6 +747,25 @@
     </footer>
 
     <script>
+        function toggleMobileMenu() {
+            const header = document.getElementById('main-header');
+            const button = document.getElementById('mobileMenuBtn');
+            const isOpen = header.classList.toggle('menu-open');
+            button.setAttribute('aria-expanded', String(isOpen));
+            button.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        }
+
+        // Close the mobile menu after a navigation link is selected.
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                const header = document.getElementById('main-header');
+                const button = document.getElementById('mobileMenuBtn');
+                header.classList.remove('menu-open');
+                button.setAttribute('aria-expanded', 'false');
+                button.setAttribute('aria-label', 'Open navigation menu');
+            });
+        });
+
         const header = document.getElementById('main-header');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
