@@ -556,47 +556,110 @@
         }
         @media (max-width: 380px) { header .home-hn-logo { width: 165px !important; } }
 </style>
+
+<style>
+/* Home page header matched to the Shop page header; logo one size larger. */
+header.himalora-site-header.home-shop-style-header {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 150px !important;
+  padding: 10px clamp(14px, 3vw, 42px) !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  gap: 12px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+}
+.home-shop-style-header .hn-icons {
+  grid-column: 1; grid-row: 1; display: flex !important;
+  gap: 17px; justify-content: flex-start; align-items: center;
+}
+.home-shop-style-header .hn-icons a {
+  width: 30px; height: 34px; display: inline-flex !important;
+  align-items: center; justify-content: center; position: relative;
+  color: #2c1a0e !important; text-decoration: none;
+}
+.home-shop-style-header .hn-icons svg {
+  width: 21px; height: 21px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.home-shop-style-header .hn-logo {
+  grid-column: 2; grid-row: 1; position: static !important;
+  transform: none !important; justify-self: center; display: block;
+  width: clamp(185px, 22vw, 270px); line-height: 0;
+}
+.home-shop-style-header .hn-logo img { width: 100%; height: auto; display: block; }
+.home-shop-style-header .hn-nav {
+  grid-column: 3; grid-row: 1; display: flex !important;
+  justify-content: flex-end; align-items: center; flex-wrap: wrap;
+  gap: clamp(8px, 1.2vw, 17px);
+}
+.home-shop-style-header .hn-nav a {
+  color: #2c1a0e !important; font-family: 'Jost', sans-serif;
+  font-size: 10px !important; font-weight: 600; letter-spacing: .8px;
+  white-space: nowrap; text-decoration: none !important;
+}
+.home-shop-style-header .hn-icons .cart-badge {
+  position: absolute; top: -5px; right: -5px; min-width: 14px;
+  height: 14px; padding: 0 3px; border-radius: 10px;
+  background: #8b4b24; color: #fff; font: 9px/14px Arial, sans-serif;
+  text-align: center;
+}
+@media(max-width:900px) {
+  header.himalora-site-header.home-shop-style-header {
+    grid-template-columns: 1fr auto !important;
+    grid-template-rows: auto auto !important;
+    min-height: 0 !important; padding: 10px 12px !important; gap: 8px !important;
+  }
+  .home-shop-style-header .hn-icons { grid-column: 1; grid-row: 1; gap: 10px; }
+  .home-shop-style-header .hn-logo { grid-column: 2; grid-row: 1; justify-self: end; width: clamp(160px, 38vw, 225px); }
+  .home-shop-style-header .hn-nav {
+    grid-column: 1 / -1; grid-row: 2; justify-content: center;
+    gap: 7px 18px; border-top: 1px solid rgba(44,26,14,.16);
+    padding-top: 8px; width: 100%;
+  }
+  .home-shop-style-header .hn-nav a { font-size: 10px !important; }
+}
+@media(max-width:380px) {
+  .home-shop-style-header .hn-logo { width: 150px; }
+  .home-shop-style-header .hn-nav { gap: 6px 11px; }
+  .home-shop-style-header .hn-nav a { font-size: 9px !important; }
+}
+</style>
 </head>
 <body>
 
     <div class="top-bar">✦ GLOBAL SHIPPING AVAILABLE — PREMIUM QUALITY HIMALAYAN SALT ✦</div>
 
-    <header id="main-header">
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button"
-                aria-label="Open navigation menu" aria-expanded="false"
-                aria-controls="mainNav" onclick="toggleMobileMenu()">
-            <span></span><span></span><span></span>
-        </button>
-        <nav class="nav-links" id="mainNav">
-            <a href="index.html">HOME</a>
-            <a href="Shop.html">CATEGORY</a>
-            <!-- Changed to CONTACT US -->
-            <a href="contact.html">CONTACT</a>
-            <a href="enquiry.html">ENQUIRY</a>
-        </nav>
-        
-        <a class="logo-container home-hn-logo" href="index.html" aria-label="Himalora Natural home">
-            <img src="himalora-logo.webp" alt="Himalora Natural">
-        </a>
-
-        <div class="nav-icons">
-            <div class="icon-wrapper" onclick="openSearch()">
-                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <span class="tooltip">Search</span>
-            </div>
-            <div class="icon-wrapper" onclick="openWishlist()">
-                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                <span class="tooltip">Wishlist</span>
-            </div>
-            <div class="icon-wrapper">
-                <a href="cart-home.html">
-                    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                    <span class="cart-badge" id="cartCount">0</span>
-                </a>
-                <span class="tooltip">Cart</span>
-            </div>
-        </div>
-    </header>
+    <header class="himalora-site-header shop-himalora-header home-shop-style-header">
+  <div class="hn-icons" aria-label="Quick links">
+    <a href="#" onclick="openSearch(); return false;" aria-label="Search" title="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><path d="m16.5 16.5 5 5"></path></svg>
+    </a>
+    <a href="#" onclick="openWishlist(); return false;" aria-label="Wishlist" title="Wishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
+      <span class="cart-badge" id="wishlistCount">0</span>
+    </a>
+    <a href="cart-home.html" aria-label="Shopping cart" title="Shopping cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+      <span class="cart-badge" id="cartCount">0</span>
+    </a>
+  </div>
+  <a class="hn-logo" href="index.html" aria-label="Himalora Natural home">
+    <img src="himalora-logo.webp" alt="Himalora Natural">
+  </a>
+  <nav class="hn-nav" aria-label="Main navigation">
+    <a href="index.html">HOME</a>
+    <a href="Shop.html">CATEGORY</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="enquiry.html">ENQUIRY</a>
+  </nav>
+</header>
 
     <div class="wishlist-overlay" id="wishlistOverlay">
         <div class="close-wishlist" onclick="closeWishlist()">&times;</div>
