@@ -350,16 +350,18 @@ header.himalora-site-header.shop-himalora-header {
 </head>
 <body>
     
-<header class="himalora-site-header shop-himalora-header">
+<header class="himalora-site-header shop-himalora-header ">
   <div class="hn-icons" aria-label="Quick links">
-    <a href="#" onclick="openSearch();return false;" aria-label="Search products" title="Search products">
+    <a href="#" onclick="openSearch(); return false;" aria-label="Search" title="Search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><path d="m16.5 16.5 5 5"></path></svg>
     </a>
-    <a href="#" onclick="openWishlist();return false;" aria-label="Wishlist" title="Wishlist">
+    <a href="#" onclick="openWishlist(); return false;" aria-label="Wishlist" title="Wishlist">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
+      <span class="cart-badge" id="wishlistCount">0</span>
     </a>
     <a href="cart-home.html" aria-label="Shopping cart" title="Shopping cart">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+      <span class="cart-badge" id="cartCount">0</span>
     </a>
   </div>
   <a class="hn-logo" href="index.html" aria-label="Himalora Natural home">
@@ -539,31 +541,117 @@ header.himalora-site-header.shop-himalora-header {
     </footer>
 
 
-<div class="wishlist-overlay" id="wishlistOverlay"><div class="close-wishlist" onclick="closeWishlist()">&times;</div><div class="wishlist-container"><div class="wishlist-header">Your Wishlist</div><div class="wishlist-items" id="wishlistItems"></div></div></div>
-<div class="search-overlay" id="searchOverlay"><div class="close-search" onclick="closeSearch()">&times;</div><div class="search-box-container"><div class="search-input-wrapper"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" id="searchInput" placeholder="Search our collection..." onkeyup="searchProducts()" autocomplete="off"></div><div class="popular-searches"><span>Popular Searches:</span><a href="edible.html">Edible Salt</a><a href="product-lamps.html">Salt Lamps</a><a href="product-slabs.html">Cooking Slabs</a></div><div class="search-results" id="searchResults"></div></div></div>
+    <div class="wishlist-overlay" id="wishlistOverlay">
+        <div class="close-wishlist" onclick="closeWishlist()">&times;</div>
+        <div class="wishlist-container">
+            <div class="wishlist-header">Your Wishlist</div>
+            <div class="wishlist-items" id="wishlistItems"></div>
+        </div>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="close-search" onclick="closeSearch()">&times;</div>
+        <div class="search-box-container">
+            <div class="search-input-wrapper">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" placeholder="Search our collection..." onkeyup="searchProducts()" autocomplete="off">
+            </div>
+            <div class="popular-searches">
+                <span>Popular Searches:</span>
+                <a href="edible.html">Edible Salt</a>
+                <a href="product-lamps.html">Salt Lamps</a>
+                <a href="product-slabs.html">Cooking Slabs</a>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
     <script>
         const products = [
-            {id:1,name:"Edible Salt",desc:"Pink, White & Black Himalayan salt",image:"edible.jpg",link:"edible.html"},
-            {id:2,name:"Salt Lamps",desc:"Hand-carved natural crystals",image:"lamps.jpg",link:"product-lamps.html"},
-            {id:3,name:"Cooking Slabs",desc:"Heat-retaining blocks for gourmet cooking",image:"slabs.jpg",link:"product-slabs.html"},
-            {id:4,name:"Bath Salt",desc:"Natural bath salts & massage stones",image:"bath-salt.jpg",link:"product-spa.html"},
-            {id:5,name:"Salt Glasses",desc:"Unique serving glasses made from salt",image:"pink-salt-glass.jpg",link:"product-construction.html"},
-            {id:6,name:"Animal Licking Salt",desc:"Himalayan salt licks for livestock",image:"animal.jpg",link:"product-animal.html"},
-            {id:7,name:"Massage Stone",desc:"Natural salt massage stones",image:"massage-stone.jpg",link:"Urns.html"},
-            {id:8,name:"Tea Light Holder",desc:"Warm amber glow for your space",image:"tea-light-1.jpg",link:"product-industrial.html"}
+            { id: 1, name: "Edible Salt", desc: "Pink, White & Black Himalayan salt", image: "edible.jpg", link: "edible.html" },
+            { id: 2, name: "Salt Lamps", desc: "Hand-carved natural crystals", image: "lamps.jpg", link: "product-lamps.html" },
+            { id: 3, name: "Cooking Slabs", desc: "Heat-retaining blocks for gourmet cooking", image: "slabs.jpg", link: "product-slabs.html" },
+            { id: 4, name: "Bath Salt", desc: "Detoxifying bath salts & massage stones", image: "bath-salt.jpg", link: "product-spa.html" },
+            { id: 5, name: "Short Glass", desc: "Unique serving glasses made from salt", image: "pink-salt-glass.jpg", link: "product-construction.html" },
+            { id: 6, name: "Animal Licking Salt", desc: "Himalayan salt licks for livestock", image: "animal.jpg", link: "product-animal.html" },
+            { id: 7, name: "Massage Stone", desc: "Soothing hot stones for spa therapy", image: "massage-stone.jpg", link: "Urns.html" },
+            { id: 8, name: "Tea Light Holder", desc: "Warm amber glow for your space", image: "tea-light-1.jpg", link: "product-industrial.html" }
         ];
-        let wishlist = JSON.parse(localStorage.getItem("himalora_wishlist")) || [];
-        function openWishlist(){renderWishlist();document.getElementById("wishlistOverlay").classList.add("active");}
-        function closeWishlist(){document.getElementById("wishlistOverlay").classList.remove("active");}
-        function removeFromWishlist(id){wishlist=wishlist.filter(x=>x!==id);localStorage.setItem("himalora_wishlist",JSON.stringify(wishlist));renderWishlist();}
-        function renderWishlist(){const box=document.getElementById("wishlistItems");if(!box)return;box.innerHTML="";if(!wishlist.length){box.innerHTML="<div class=\"empty-wishlist\">Your wishlist is empty.</div>";return;}wishlist.forEach(id=>{const p=products.find(x=>x.id===id);if(!p)return;const row=document.createElement("div");row.className="wishlist-item";row.innerHTML=`<img src="${p.image}" alt="${p.name}"><div class="wishlist-info"><h4>${p.name}</h4><p>${p.desc}</p></div><button class="remove-wishlist" aria-label="Remove ${p.name}" onclick="removeFromWishlist(${id})">×</button>`;box.appendChild(row);});}
-        function openSearch(){document.getElementById("searchOverlay").classList.add("active");setTimeout(()=>document.getElementById("searchInput").focus(),250);}
-        function closeSearch(){document.getElementById("searchOverlay").classList.remove("active");document.getElementById("searchInput").value="";document.getElementById("searchResults").classList.remove("active");}
-        function searchProducts(){const q=document.getElementById("searchInput").value.trim().toLowerCase(),box=document.getElementById("searchResults");box.innerHTML="";if(!q){box.classList.remove("active");return;}const found=products.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q));if(!found.length){box.innerHTML=`<div class="no-results">No products found for “${q}”</div>`;}else found.forEach(p=>{const a=document.createElement("a");a.href=p.link;a.className="result-item";a.innerHTML=`<img src="${p.image}" alt="${p.name}"><div class="result-info"><h4>${p.name}</h4><p>${p.desc}</p></div>`;box.appendChild(a);});box.classList.add("active");}
-        document.getElementById("wishlistOverlay").addEventListener("click",e=>{if(e.target===e.currentTarget)closeWishlist();});
-        document.getElementById("searchOverlay").addEventListener("click",e=>{if(e.target===e.currentTarget)closeSearch();});
-        document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeWishlist();closeSearch();}});
-        function addProductToCart(name, price, image) {
+
+        let wishlist = JSON.parse(localStorage.getItem('himalora_wishlist')) || [];
+
+        function removeFromWishlist(id) {
+            wishlist = wishlist.filter(item => item !== id);
+            localStorage.setItem('himalora_wishlist', JSON.stringify(wishlist));
+            renderWishlist();
+        }
+
+        function openWishlist() {
+            renderWishlist();
+            document.getElementById('wishlistOverlay').classList.add('active');
+        }
+        function closeWishlist() { document.getElementById('wishlistOverlay').classList.remove('active'); }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlistItems');
+            if (!container) return;
+            container.innerHTML = '';
+            if (wishlist.length === 0) {
+                container.innerHTML = '<div class="empty-wishlist">Your wishlist is empty.</div>';
+            } else {
+                wishlist.forEach(id => {
+                    const product = products.find(p => p.id === id);
+                    if (product) {
+                        const item = document.createElement('div');
+                        item.className = 'wishlist-item';
+                        item.innerHTML = `<img src="${product.image}" alt="${product.name}"><div class="wishlist-info"><h4>${product.name}</h4><p>${product.desc}</p></div><button type="button" class="remove-wishlist" aria-label="Remove ${product.name}" onclick="removeFromWishlist(${id})">×</button>`;
+                        container.appendChild(item);
+                    }
+                });
+            }
+            const count = document.getElementById('wishlistCount');
+            if (count) count.innerText = wishlist.length;
+        }
+
+        function openSearch() {
+            document.getElementById('searchOverlay').classList.add('active');
+            setTimeout(() => document.getElementById('searchInput').focus(), 300);
+        }
+        function closeSearch() {
+            document.getElementById('searchOverlay').classList.remove('active');
+            setTimeout(() => {
+                const input = document.getElementById('searchInput');
+                const results = document.getElementById('searchResults');
+                if (input) input.value = '';
+                if (results) results.classList.remove('active');
+            }, 300);
+        }
+
+        function searchProducts() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+            resultsContainer.innerHTML = '';
+            if (input.trim() === '') { resultsContainer.classList.remove('active'); return; }
+            const filteredProducts = products.filter(product => product.name.toLowerCase().includes(input) || product.desc.toLowerCase().includes(input));
+            if (filteredProducts.length) {
+                filteredProducts.forEach(product => {
+                    const resultItem = document.createElement('a');
+                    resultItem.href = product.link;
+                    resultItem.className = 'result-item';
+                    resultItem.innerHTML = `<img src="${product.image}" alt="${product.name}"><div class="result-info"><h4>${product.name}</h4><p>${product.desc}</p></div>`;
+                    resultsContainer.appendChild(resultItem);
+                });
+            } else {
+                resultsContainer.innerHTML = '<div class="no-results">No products found for "' + input + '"</div>';
+            }
+            resultsContainer.classList.add('active');
+        }
+
+        document.getElementById('wishlistOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeWishlist(); });
+        document.getElementById('searchOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeSearch(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeWishlist(); closeSearch(); } });
+
+                function addProductToCart(name, price, image) {
             let cart = JSON.parse(localStorage.getItem('himalora_cart')) || [];
             const existingItem = cart.find(item => item.name === name);
             if (existingItem) {
@@ -593,7 +681,7 @@ header.himalora-site-header.shop-himalora-header {
             }, 2500);
         }
 
-        document.addEventListener("DOMContentLoaded", updateCartCount);
+        document.addEventListener("DOMContentLoaded", () => { renderWishlist(); updateCartCount(); });
     </script>
 </body>
 </html>

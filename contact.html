@@ -526,10 +526,10 @@ header.hn-global-header {
     
 <header class="himalora-site-header hn-global-header">
   <div class="hn-icons" aria-label="Quick links">
-    <button type="button" class="hn-icon-btn" id="hnSearchToggle" aria-label="Open search" title="Search">
+    <button type="button" class="hn-icon-btn" aria-label="Open search" title="Search" onclick="openSearch()">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><path d="m16.5 16.5 5 5"></path></svg>
     </button>
-    <button type="button" class="hn-icon-btn" id="hnWishlistToggle" aria-label="Open wishlist" title="Wishlist">
+    <button type="button" class="hn-icon-btn" aria-label="Open wishlist" title="Wishlist" onclick="openWishlist()">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
       <span class="hn-count" id="hnWishlistCount">0</span>
     </button>
@@ -543,15 +543,8 @@ header.hn-global-header {
     <a href="index.html">HOME</a><a href="Shop.html">CATEGORY</a><a href="contact.html">CONTACT</a><a href="enquiry.html">ENQUIRY</a>
   </nav>
 </header>
-<div class="hn-popover" id="hnSearchPanel" hidden>
-  <div class="hn-popover-head"><strong>Search products</strong><button type="button" class="hn-close" data-close="hnSearchPanel" aria-label="Close search">×</button></div>
-  <input id="hnSearchInput" type="search" placeholder="Search Himalayan salt products..." autocomplete="off">
-  <div id="hnSearchResults" class="hn-search-results"><p class="hn-panel-note">Enter a product name to search this website.</p></div>
-</div>
-<div class="hn-popover" id="hnWishlistPanel" hidden>
-  <div class="hn-popover-head"><strong>My Wishlist</strong><button type="button" class="hn-close" data-close="hnWishlistPanel" aria-label="Close wishlist">×</button></div>
-  <div id="hnWishlistItems"><p class="hn-panel-note">Your wishlist is empty. Tap a heart on a product to save it here.</p></div>
-</div>
+
+
 
 
     <!-- SEARCH OVERLAY -->
@@ -733,6 +726,8 @@ header.hn-global-header {
         function renderWishlist() {
             let wishlist = JSON.parse(localStorage.getItem('himalora_wishlist')) || [];
             const container = document.getElementById('wishlistItems');
+            const count = document.getElementById('hnWishlistCount');
+            if (count) count.innerText = wishlist.length;
             container.innerHTML = '';
             if (wishlist.length === 0) { 
                 container.innerHTML = '<div class="empty-wishlist">Your wishlist is empty.</div>'; 
@@ -768,63 +763,5 @@ header.hn-global-header {
         document.addEventListener("DOMContentLoaded", function() { updateCartCount(); });
     </script>
 
-<script>
-(function(){
- const key='himalora_wishlist';
- const read=()=>{try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return []}};
- const write=x=>localStorage.setItem(key,JSON.stringify(x));
- const $=id=>document.getElementById(id);
- const searchPanel=$('hnSearchPanel'), wishPanel=$('hnWishlistPanel'), input=$('hnSearchInput');
- function closePanels(){if(searchPanel)searchPanel.hidden=true;if(wishPanel)wishPanel.hidden=true}
- $('hnSearchToggle')?.addEventListener('click',()=>{const open=searchPanel.hidden;closePanels();searchPanel.hidden=!open;if(open)input.focus()});
- $('hnWishlistToggle')?.addEventListener('click',()=>{const open=wishPanel.hidden;closePanels();wishPanel.hidden=!open;renderWishlist()});
- document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).hidden=true));
- document.addEventListener('click',e=>{if(!e.target.closest('.hn-popover')&&!e.target.closest('.hn-icons'))closePanels()});
- function productEntries(){
-   const entries=[];
-   document.querySelectorAll('.product-card').forEach(card=>{
-     const title=card.querySelector('h3')?.textContent.trim();
-     const link=card.querySelector('a[href]')?.getAttribute('href')||'Shop.html';
-     if(title)entries.push({name:title,url:link});
-   });
-   return entries;
- }
- const known=[
-  {name:'Edible Salt',url:'edible.html'},{name:'Salt Lamps',url:'product-lamps.html'},
-  {name:'Cooking Slabs',url:'product-slabs.html'},{name:'Bath Salt',url:'product-spa.html'},
-  {name:'Animal Licking Salt',url:'product-animal.html'},{name:'Industrial Salt',url:'product-industrial.html'},
-  {name:'Massage Stone',url:'urns.html'},{name:'Short Glass',url:'product-construction.html'}
- ];
- input?.addEventListener('input',()=>{
-   const q=input.value.trim().toLowerCase(), holder=$('hnSearchResults');
-   holder.innerHTML='';
-   if(!q){holder.innerHTML='<p class="hn-panel-note">Enter a product name to search this website.</p>';return}
-   const all=[...known,...productEntries()];
-   const matches=all.filter((x,i)=>x.name.toLowerCase().includes(q)).filter((x,i,a)=>a.findIndex(y=>y.name===x.name)===i);
-   if(!matches.length){holder.innerHTML='<p class="hn-panel-note">No matching products found.</p>';return}
-   matches.forEach(x=>{const a=document.createElement('a');a.href=x.url;a.textContent=x.name;holder.append(a)});
- });
- function renderWishlist(){
-   const holder=$('hnWishlistItems');if(!holder)return;holder.innerHTML='';
-   const items=read();
-   if(!items.length){holder.innerHTML='<p class="hn-panel-note">Your wishlist is empty. Tap a heart on a product to save it here.</p>';return}
-   items.forEach(item=>{const row=document.createElement('div');row.className='hn-wish-row';const a=document.createElement('a');a.href=item.url||'Shop.html';a.textContent=item.name;const b=document.createElement('button');b.type='button';b.textContent='Remove';b.addEventListener('click',()=>{write(read().filter(x=>x.name!==item.name));renderWishlist();syncHearts()});row.append(a,b);holder.append(row)});
- }
- function syncHearts(){
-   const items=read();if($('hnWishlistCount'))$('hnWishlistCount').textContent=items.length;
-   document.querySelectorAll('[data-wishlist-heart]').forEach(b=>{const card=b.closest('.product-card'),name=card?.querySelector('h3')?.textContent.trim();const yes=items.some(x=>x.name===name);b.classList.toggle('is-saved',yes);b.textContent=yes?'♥':'♡'});
- }
- document.querySelectorAll('.product-card').forEach(card=>{
-   if(card.querySelector('[data-wishlist-heart]'))return;
-   const title=card.querySelector('h3')?.textContent.trim();if(!title)return;
-   const b=document.createElement('button');b.type='button';b.className='hn-card-heart';b.dataset.wishlistHeart='';b.setAttribute('aria-label','Add to wishlist');b.textContent='♡';
-   b.addEventListener('click',()=>{let items=read();const url=card.querySelector('a[href]')?.getAttribute('href')||'Shop.html';items=items.some(x=>x.name===title)?items.filter(x=>x.name!==title):[...items,{name:title,url}];write(items);syncHearts()});
-   card.append(b);
- });
- syncHearts();
- const cart=(()=>{try{return JSON.parse(localStorage.getItem('himalora_cart'))||[]}catch(e){return []}})();
- if($('cartCount'))$('cartCount').textContent=cart.reduce((n,x)=>n+(Number(x.qty)||1),0);
-})();
-</script>
 </body>
 </html>
